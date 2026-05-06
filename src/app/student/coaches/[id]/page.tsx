@@ -7,7 +7,7 @@ import Navbar from '@/components/Navbar'
 interface SlotItem {
   id: number
   date: string
-  start_time: string   // from API snake_case mapping
+  start_time: string
   duration: number
   event_type: string | null
   notes: string | null
@@ -84,7 +84,6 @@ export default function CoachProfilePage() {
   if (loading) return <><Navbar /><div className="flex justify-center py-32 text-gray-400">Loading…</div></>
   if (!coach) return <><Navbar /><div className="text-center py-20 text-gray-400">Coach not found.</div></>
 
-  // Group slots by date
   const slotsByDate: Record<string, SlotItem[]> = {}
   coach.slots.forEach((s) => {
     if (!slotsByDate[s.date]) slotsByDate[s.date] = []
@@ -96,23 +95,24 @@ export default function CoachProfilePage() {
       <Navbar />
       <div className="max-w-4xl mx-auto px-4 py-10">
         {/* Back */}
-        <Link href="/student/coaches" className="text-sm text-blue-700 hover:underline mb-6 inline-block">
+        <Link href="/student/coaches" className="text-sm text-brand-700 hover:underline mb-6 inline-block">
           ← Back to coaches
         </Link>
 
         {/* Coach header */}
         <div className="bg-white rounded-2xl border border-gray-200 p-8 mb-8">
           <div className="flex items-start gap-5">
-            <div className="w-16 h-16 rounded-full bg-blue-100 flex items-center justify-center text-blue-700 font-bold text-2xl shrink-0">
+            <div className="w-16 h-16 rounded-full bg-brand-100 flex items-center justify-center text-brand-700 font-bold text-2xl shrink-0">
               {coach.name.charAt(0).toUpperCase()}
             </div>
             <div className="flex-1">
               <h1 className="text-2xl font-bold">{coach.name}</h1>
+              <p className="text-xs text-gold-600 font-semibold uppercase tracking-wide mt-0.5">AH Patriots Coach</p>
               {coach.bio && <p className="text-gray-500 mt-2 leading-relaxed">{coach.bio}</p>}
               {coach.events.length > 0 && (
                 <div className="flex flex-wrap gap-2 mt-3">
                   {coach.events.map((ev) => (
-                    <span key={ev} className="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs font-medium">{ev}</span>
+                    <span key={ev} className="px-3 py-1 bg-brand-100 text-brand-700 rounded-full text-xs font-medium">{ev}</span>
                   ))}
                 </div>
               )}
@@ -145,7 +145,7 @@ export default function CoachProfilePage() {
                   onChange={(e) => setBookingNotes(e.target.value)}
                   rows={3}
                   placeholder="What would you like to work on? Bring any specific materials?"
-                  className="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm resize-none"
+                  className="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm resize-none"
                 />
               </div>
               <div className="flex gap-3">
@@ -158,7 +158,7 @@ export default function CoachProfilePage() {
                 <button
                   onClick={bookSlot}
                   disabled={booking === confirmSlot.id}
-                  className="flex-1 py-2.5 bg-blue-700 text-white rounded-lg text-sm font-semibold hover:bg-blue-800 disabled:opacity-60"
+                  className="flex-1 py-2.5 bg-brand-700 text-white rounded-lg text-sm font-semibold hover:bg-brand-800 disabled:opacity-60"
                 >
                   {booking === confirmSlot.id ? 'Booking…' : 'Confirm booking'}
                 </button>
@@ -190,7 +190,7 @@ export default function CoachProfilePage() {
                       </div>
                       <button
                         onClick={() => setConfirmSlot(slot)}
-                        className="shrink-0 px-4 py-2 bg-blue-700 text-white rounded-lg text-sm font-semibold hover:bg-blue-800 transition"
+                        className="shrink-0 px-4 py-2 bg-brand-700 text-white rounded-lg text-sm font-semibold hover:bg-brand-800 transition"
                       >
                         Book
                       </button>

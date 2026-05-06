@@ -64,7 +64,7 @@ export default function CoachDashboard() {
             { label: 'Total students helped', value: new Set(bookings.map((b) => b.student_id)).size },
           ].map((s) => (
             <div key={s.label} className="bg-white rounded-xl border border-gray-200 p-5">
-              <p className="text-3xl font-bold text-blue-700">{s.value}</p>
+              <p className="text-3xl font-bold text-brand-700">{s.value}</p>
               <p className="text-sm text-gray-500 mt-1">{s.label}</p>
             </div>
           ))}
@@ -72,7 +72,7 @@ export default function CoachDashboard() {
 
         <div className="flex items-center justify-between mb-5">
           <h2 className="text-xl font-bold">Upcoming sessions</h2>
-          <a href="/coach/schedule" className="text-sm text-blue-700 font-medium hover:underline">
+          <a href="/coach/schedule" className="text-sm text-brand-700 font-medium hover:underline">
             Manage schedule →
           </a>
         </div>
@@ -82,7 +82,7 @@ export default function CoachDashboard() {
             <p className="text-4xl mb-3">📅</p>
             <p className="font-medium">No upcoming sessions</p>
             <p className="text-sm mt-1">
-              <a href="/coach/schedule" className="text-blue-700 hover:underline">Add availability slots</a> so students can book time with you.
+              <a href="/coach/schedule" className="text-brand-700 hover:underline">Add availability slots</a> so students can book time with you.
             </p>
           </div>
         ) : (
@@ -93,7 +93,7 @@ export default function CoachDashboard() {
                   <div className="flex items-center gap-2 mb-1">
                     <span className="font-semibold">{b.student_name}</span>
                     {b.event_type && (
-                      <span className="px-2 py-0.5 bg-blue-100 text-blue-700 text-xs rounded-full font-medium">{b.event_type}</span>
+                      <span className="px-2 py-0.5 bg-brand-100 text-brand-700 text-xs rounded-full font-medium">{b.event_type}</span>
                     )}
                   </div>
                   <p className="text-sm text-gray-500">

@@ -63,7 +63,7 @@ export default function StudentDashboard() {
             { label: 'Coaches worked with', value: new Set(bookings.map((b) => b.coach_id)).size },
           ].map((s) => (
             <div key={s.label} className="bg-white rounded-xl border border-gray-200 p-5">
-              <p className="text-3xl font-bold text-blue-700">{s.value}</p>
+              <p className="text-3xl font-bold text-brand-700">{s.value}</p>
               <p className="text-sm text-gray-500 mt-1">{s.label}</p>
             </div>
           ))}
@@ -71,7 +71,7 @@ export default function StudentDashboard() {
 
         <div className="flex items-center justify-between mb-5">
           <h2 className="text-xl font-bold">Upcoming sessions</h2>
-          <Link href="/student/coaches" className="text-sm text-blue-700 font-medium hover:underline">
+          <Link href="/student/coaches" className="text-sm text-brand-700 font-medium hover:underline">
             Find coaches →
           </Link>
         </div>
@@ -81,22 +81,22 @@ export default function StudentDashboard() {
             <p className="text-4xl mb-3">📅</p>
             <p className="font-medium">No upcoming sessions</p>
             <p className="text-sm mt-1">
-              <Link href="/student/coaches" className="text-blue-700 hover:underline">Browse coaches</Link> to book your first session.
+              <Link href="/student/coaches" className="text-brand-700 hover:underline">Browse coaches</Link> to book your first session.
             </p>
           </div>
         ) : (
           <div className="space-y-4 mb-10">
             {upcoming.map((b) => (
-              <div key={b.id} className="bg-white rounded-xl border border-blue-100 bg-blue-50/30 p-5 flex flex-col sm:flex-row sm:items-center gap-4">
+              <div key={b.id} className="bg-white rounded-xl border border-brand-100 bg-brand-50/20 p-5 flex flex-col sm:flex-row sm:items-center gap-4">
                 <div className="flex items-center gap-3 flex-1">
-                  <div className="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-700 font-bold text-sm shrink-0">
+                  <div className="w-10 h-10 rounded-full bg-brand-100 flex items-center justify-center text-brand-700 font-bold text-sm shrink-0">
                     {b.coach_name.charAt(0)}
                   </div>
                   <div>
                     <p className="font-semibold">{b.coach_name}</p>
                     <p className="text-sm text-gray-500">
                       {formatDate(b.date)} &middot; {formatTime(b.start_time)} &middot; {b.duration} min
-                      {b.event_type && <span className="ml-2 px-2 py-0.5 bg-blue-100 text-blue-700 text-xs rounded-full">{b.event_type}</span>}
+                      {b.event_type && <span className="ml-2 px-2 py-0.5 bg-brand-100 text-brand-700 text-xs rounded-full">{b.event_type}</span>}
                     </p>
                     {b.student_notes && (
                       <p className="text-xs text-gray-400 mt-0.5 italic">&ldquo;{b.student_notes}&rdquo;</p>
@@ -106,7 +106,7 @@ export default function StudentDashboard() {
                 <div className="flex gap-3 shrink-0">
                   <Link
                     href={`/student/coaches/${b.coach_id}`}
-                    className="text-sm text-blue-700 font-medium hover:underline"
+                    className="text-sm text-brand-700 font-medium hover:underline"
                   >
                     Coach profile
                   </Link>

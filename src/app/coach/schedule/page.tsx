@@ -108,7 +108,7 @@ export default function CoachSchedule() {
           </div>
           <button
             onClick={() => setShowForm(!showForm)}
-            className="px-5 py-2.5 bg-blue-700 text-white rounded-xl font-semibold hover:bg-blue-800 transition text-sm"
+            className="px-5 py-2.5 bg-brand-700 text-white rounded-xl font-semibold hover:bg-brand-800 transition text-sm"
           >
             {showForm ? 'Cancel' : '+ Add slot'}
           </button>
@@ -128,7 +128,7 @@ export default function CoachSchedule() {
                   min={today}
                   value={form.date}
                   onChange={(e) => setForm({ ...form, date: e.target.value })}
-                  className="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm"
+                  className="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm"
                 />
               </div>
               <div>
@@ -138,7 +138,7 @@ export default function CoachSchedule() {
                   required
                   value={form.start_time}
                   onChange={(e) => setForm({ ...form, start_time: e.target.value })}
-                  className="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm"
+                  className="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm"
                 />
               </div>
               <div>
@@ -146,7 +146,7 @@ export default function CoachSchedule() {
                 <select
                   value={form.duration}
                   onChange={(e) => setForm({ ...form, duration: Number(e.target.value) })}
-                  className="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm"
+                  className="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm"
                 >
                   {DURATIONS.map((d) => (
                     <option key={d} value={d}>{d} min</option>
@@ -158,7 +158,7 @@ export default function CoachSchedule() {
                 <select
                   value={form.event_type}
                   onChange={(e) => setForm({ ...form, event_type: e.target.value })}
-                  className="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm"
+                  className="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm"
                 >
                   <option value="">Any event</option>
                   {DEBATE_EVENTS.map((ev) => <option key={ev} value={ev}>{ev}</option>)}
@@ -171,14 +171,14 @@ export default function CoachSchedule() {
                   value={form.notes}
                   onChange={(e) => setForm({ ...form, notes: e.target.value })}
                   placeholder="e.g., Focus on cross-ex, bring your case"
-                  className="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm"
+                  className="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm"
                 />
               </div>
               <div className="sm:col-span-2 flex justify-end">
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="px-6 py-2.5 bg-blue-700 text-white rounded-lg font-semibold hover:bg-blue-800 transition disabled:opacity-60 text-sm"
+                  className="px-6 py-2.5 bg-brand-700 text-white rounded-lg font-semibold hover:bg-brand-800 transition disabled:opacity-60 text-sm"
                 >
                   {submitting ? 'Adding…' : 'Add slot'}
                 </button>
@@ -207,7 +207,7 @@ export default function CoachSchedule() {
                     <span className="text-gray-400 text-sm">·</span>
                     <span className="text-sm text-gray-600">{slot.duration} min</span>
                     {slot.event_type && (
-                      <span className="px-2 py-0.5 bg-blue-100 text-blue-700 text-xs rounded-full">{slot.event_type}</span>
+                      <span className="px-2 py-0.5 bg-brand-100 text-brand-700 text-xs rounded-full">{slot.event_type}</span>
                     )}
                     {slot.is_booked ? (
                       <span className="px-2 py-0.5 bg-green-100 text-green-700 text-xs rounded-full font-medium">Booked</span>
