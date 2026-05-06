@@ -1,16 +1,13 @@
 import { PrismaClient } from '@/generated/prisma/client'
 import { PrismaLibSql } from '@prisma/adapter-libsql'
-import path from 'path'
-import fs from 'fs'
-
-const DATA_DIR = path.join(process.cwd(), 'data')
 
 function createPrisma() {
-  if (!fs.existsSync(DATA_DIR)) {
-    fs.mkdirSync(DATA_DIR, { recursive: true })
-  }
-  const dbUrl = `file:${path.join(DATA_DIR, 'debate.db')}`
-  const adapter = new PrismaLibSql({ url: dbUrl })
+  const url = process.env.DATABASE_URL
+  if (!url) throw new Error('DATABASE_URL is not set')
+
+  const authToken = process.env.DATABASE_AUTH_TOKEN
+
+  const adapter = new PrismaLibSql({ url, authToken })
   return new PrismaClient({ adapter } as never)
 }
 
