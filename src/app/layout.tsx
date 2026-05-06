@@ -5,8 +5,8 @@ import './globals.css'
 const inter = Inter({ subsets: ['latin'] })
 
 export const metadata: Metadata = {
-  title: 'DebateCoach - Connect Students with Coaches',
-  description: 'Book one-on-one coaching sessions for speech and debate',
+  title: 'AH Patriots — Speech & Debate Coaching',
+  description: 'American Heritage Schools Palm Beach — book one-on-one coaching sessions with your speech & debate team coaches.',
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
